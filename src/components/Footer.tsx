@@ -2,6 +2,7 @@
 
 import { FiMail, FiMapPin, FiGithub, FiTwitter, FiLinkedin, FiInstagram } from 'react-icons/fi'
 import { useState } from 'react'
+import { CONTACT_EMAIL, KIOTA_URL, openEmail } from '@/lib/site'
 
 export default function Footer() {
   const [formData, setFormData] = useState({
@@ -13,14 +14,16 @@ export default function Footer() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // In a real app, this would send to your backend
-    console.log('Contact form submitted:', formData)
+    openEmail(`Message from ${formData.name} via the Upepo Ventures site`, [
+      ['Name', formData.name],
+      ['Email', formData.email],
+      ['Message', formData.message],
+    ])
     setSubmitted(true)
-    
     setTimeout(() => {
       setSubmitted(false)
       setFormData({ name: '', email: '', message: '' })
-    }, 3000)
+    }, 8000)
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -38,7 +41,7 @@ export default function Footer() {
   ]
 
   const programs = [
-    { name: 'Incubator', href: '#programs' },
+    { name: 'Incubator (Upepo Kiota)', href: KIOTA_URL },
     { name: 'Accelerator', href: '#programs' },
     { name: 'Micro-fund', href: '#programs' },
     { name: 'Foundry', href: '#programs' },
@@ -46,11 +49,11 @@ export default function Footer() {
   ]
 
   const ecosystem = [
-    { name: 'Upepo Learn', href: '#' },
-    { name: 'Upepo Labs', href: '#' },
-    { name: 'Upepo Network', href: '#' },
-    { name: 'Upepo Voices', href: '#' },
-    { name: 'Upepo Exchange', href: '#' },
+    { name: 'Upepo Kiota', href: KIOTA_URL },
+    { name: 'Upepo Labs', href: 'https://upepo-labs-2.immaxliza.workers.dev/' },
+    { name: 'Upepo Learn', href: 'https://upepo-learn.vercel.app/' },
+    { name: 'Upepo Network', href: 'https://upepo-network.vercel.app/' },
+    { name: 'Upepo Voices', href: 'https://upepo-voices.vercel.app/' },
   ]
 
   return (
@@ -122,8 +125,8 @@ export default function Footer() {
                   <div className="bg-green-500/20 text-green-400 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
                     <FiMail className="text-4xl" />
                   </div>
-                  <h4 className="text-2xl font-bold mb-2">Message Sent!</h4>
-                  <p className="text-gray-300">We'll get back to you as soon as possible.</p>
+                  <h4 className="text-2xl font-bold mb-2">Press Send in your email app</h4>
+                  <p className="text-gray-300">Your message is ready in your email app. If nothing opened, write to {CONTACT_EMAIL}.</p>
                 </div>
               ) : (
                 <>

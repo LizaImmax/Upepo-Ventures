@@ -1,25 +1,37 @@
 'use client'
 
-import { FiCalendar, FiUsers, FiTrendingUp, FiDollarSign, FiTool, FiGlobe } from 'react-icons/fi'
+import { FiCalendar, FiUsers, FiTrendingUp, FiDollarSign, FiTool, FiGlobe, FiArrowRight } from 'react-icons/fi'
+import { KIOTA_URL } from '@/lib/site'
+
+type Program = {
+  icon: React.ReactNode
+  name: string
+  duration: string
+  color: string
+  tagline: string
+  description: string
+  features: string[]
+  link?: { href: string; label: string }
+}
 
 export default function Subcomponents() {
-  const programs = [
+  const programs: Program[] = [
     {
       icon: <FiCalendar className="text-5xl" />,
-      name: "Upepo Incubator",
-      duration: "6-12 Month Program",
+      name: "Incubation: Upepo Kiota",
+      duration: "Cohort programme",
       color: "from-upepo-orange to-red-500",
-      tagline: "For early-stage innovators with raw ideas",
-      description: "Transform your raw idea into a validated prototype with comprehensive support and guidance.",
+      tagline: "For early-stage innovators with a prototype or a validated idea",
+      description: "Upepo's incubator is Upepo Kiota (Swahili for \"nest\"). Kiota takes promising technical work from a first prototype to a venture-ready project. Graduates can then join the Upepo Accelerator.",
       features: [
-        "Weekly mentorship sessions",
-        "Product design guidance",
-        "Cloud architecture support",
-        "Prototype development",
-        "Branding and positioning",
-        "Go-to-market planning",
-        "Access to Upepo resources"
-      ]
+        "Mentors matched to your project",
+        "Clear stages and milestones",
+        "A workspace to track your progress",
+        "Demo day at the end of each cohort",
+        "A hand-off to the Upepo Accelerator",
+        "Founders keep their ideas: no equity"
+      ],
+      link: { href: `${KIOTA_URL}/apply`, label: "Apply on Upepo Kiota" }
     },
     {
       icon: <FiTrendingUp className="text-5xl" />,
@@ -131,6 +143,14 @@ export default function Subcomponents() {
                     <p className="text-gray-700 text-lg">
                       {program.description}
                     </p>
+                    {program.link && (
+                      <a
+                        href={program.link.href}
+                        className={`mt-6 inline-flex items-center gap-2 bg-gradient-to-r ${program.color} text-white px-6 py-3 rounded-full font-bold hover:shadow-lg transition-all`}
+                      >
+                        {program.link.label} <FiArrowRight />
+                      </a>
+                    )}
                   </div>
 
                   {/* Right: Features */}

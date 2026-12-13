@@ -28,8 +28,8 @@ export default function FAQ() {
       category: "Programs",
       questions: [
         {
-          q: "What's the difference between the Incubator and Accelerator?",
-          a: "The Incubator (6-12 months) is for early-stage ideas and raw concepts, helping you build from scratch. The Accelerator (3-4 months) is for startups already building something, focusing on rapid growth and scaling."
+          q: "Where do I apply with an early idea?",
+          a: "Incubation happens in Upepo Kiota, the Upepo ecosystem's incubator. If you have a prototype or a validated idea, apply on the Kiota site (upepo-kiota.immaxliza.workers.dev/apply). The Accelerator (3-4 months) is for startups already building something, focusing on growth and scaling."
         },
         {
           q: "How does the Micro-fund work?",
@@ -37,7 +37,7 @@ export default function FAQ() {
         },
         {
           q: "Can I participate in multiple programs?",
-          a: "Yes! Many founders start in the Incubator, receive a micro-grant, and then join the Accelerator as they grow. We support your entire journey."
+          a: "Yes. A founder can incubate their project in Upepo Kiota, apply for a micro-grant, and then join the Accelerator as they grow."
         }
       ]
     },
@@ -67,7 +67,7 @@ export default function FAQ() {
         },
         {
           q: "Do you take equity?",
-          a: "It depends on the program. The Micro-fund doesn't require equity. The Incubator and Accelerator may involve equity or service-based partnerships, which we discuss transparently during the application process."
+          a: "It depends on the program. Upepo Kiota (incubation) and the Micro-fund don't take equity. The Accelerator may involve equity or service-based partnerships, which we discuss openly and agree in writing before anything is decided."
         },
         {
           q: "What technical resources are available?",

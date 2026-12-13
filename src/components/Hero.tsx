@@ -48,8 +48,8 @@ export default function Hero() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
               <FiZap className="text-upepo-orange text-4xl mb-3 mx-auto" />
-              <h3 className="text-3xl font-bold text-upepo-dark mb-2">6-12</h3>
-              <p className="text-gray-600">Month Incubation</p>
+              <h3 className="text-3xl font-bold text-upepo-dark mb-2">Kiota</h3>
+              <p className="text-gray-600">Incubation, with Upepo Kiota</p>
             </div>
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">
               <FiTrendingUp className="text-upepo-purple text-4xl mb-3 mx-auto" />
