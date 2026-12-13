@@ -3,6 +3,14 @@
 import { useState } from 'react'
 import { FiArrowLeft, FiUpload, FiCheck, FiLink } from 'react-icons/fi'
 import Link from 'next/link'
+import DataNotice from '@/components/DataNotice'
+import { CONTACT_EMAIL, openEmail } from '@/lib/site'
+
+// "fullName" -> "Full name", used as labels in the emailed application.
+const label = (key: string) => {
+  const words = key.replace(/([A-Z])/g, ' $1').toLowerCase().replace(/\burl\b/g, 'URL')
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
 
 export default function AcceleratorApplication() {
   const [submitted, setSubmitted] = useState(false)
@@ -52,7 +60,10 @@ export default function AcceleratorApplication() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Accelerator application:', formData)
+    openEmail(
+      `Upepo Accelerator application: ${formData.companyName || formData.fullName}`,
+      Object.entries(formData).map(([key, value]) => [label(key), String(value)] as [string, string]),
+    )
     setSubmitted(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -71,14 +82,15 @@ export default function AcceleratorApplication() {
           <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
             <FiCheck className="text-4xl text-white" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Application Submitted! 🚀</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Almost done: press Send</h1>
           <p className="text-xl text-gray-600 mb-8">
-            Thank you for applying to the Upepo Accelerator. We're excited to review your startup!
+            Your email app should have opened with your application filled in. Press Send there to submit it to the Upepo Accelerator.
+            If nothing opened, email your application to <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
           <div className="bg-upepo-blue/10 border-l-4 border-upepo-blue rounded-lg p-6 mb-8 text-left">
             <h3 className="font-bold text-lg mb-2">What's next?</h3>
             <ul className="space-y-2 text-gray-700">
-              <li>• Confirmation email sent to your inbox</li>
+              <li>• We reply to confirm we&apos;ve received it</li>
               <li>• Team review (1-2 weeks for qualified startups)</li>
               <li>• Selected applicants invited to pitch (video call)</li>
               <li>• Final cohort announced within 3 weeks</li>
@@ -584,9 +596,9 @@ export default function AcceleratorApplication() {
             >
               Submit Application
             </button>
-            <p className="text-sm text-gray-500 text-center mt-4">
-              By submitting this form, you agree to our terms and conditions
-            </p>
+            <div className="mt-4">
+              <DataNotice />
+            </div>
           </div>
         </form>
       </div>

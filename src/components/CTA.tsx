@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { FiArrowRight, FiMail, FiCheck } from 'react-icons/fi'
+import DataNotice from './DataNotice'
+import { CONTACT_EMAIL, KIOTA_URL, openEmail } from '@/lib/site'
 
 export default function CTA() {
   const [email, setEmail] = useState('')
@@ -9,13 +11,12 @@ export default function CTA() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // In a real app, this would send to your backend/email service
-    console.log('Newsletter signup:', email)
+    // There is no newsletter service yet: open the visitor's email app with a
+    // subscribe request instead of pretending to sign them up.
+    openEmail('Subscribe me to Upepo Ventures updates', [['Email', email]])
     setSubscribed(true)
     setEmail('')
-    
-    // Reset after 3 seconds
-    setTimeout(() => setSubscribed(false), 3000)
+    setTimeout(() => setSubscribed(false), 6000)
   }
 
   return (
@@ -90,7 +91,7 @@ export default function CTA() {
               >
                 {subscribed ? (
                   <>
-                    <FiCheck /> Subscribed!
+                    <FiCheck /> Press Send in your email app
                   </>
                 ) : (
                   <>
@@ -118,15 +119,19 @@ function ApplicationForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // In a real app, this would send to your backend
-    console.log('Application submitted:', formData)
+    const programs: Record<string, string> = {
+      accelerator: 'Upepo Accelerator',
+      microfund: 'Upepo Micro-fund',
+      partnership: 'Partnership inquiry',
+    }
+    openEmail(`Upepo Ventures application: ${programs[formData.program] ?? formData.program}`, [
+      ['Name', formData.name],
+      ['Email', formData.email],
+      ['Program', programs[formData.program] ?? formData.program],
+      ['Current stage', formData.stage],
+      ['About the idea', formData.idea],
+    ])
     setSubmitted(true)
-    
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({ name: '', email: '', program: '', idea: '', stage: '' })
-    }, 3000)
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -142,8 +147,14 @@ function ApplicationForm() {
         <div className="bg-green-100 text-green-700 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
           <FiCheck className="text-4xl" />
         </div>
-        <h4 className="text-2xl font-bold text-green-700 mb-2">Application Submitted!</h4>
-        <p className="text-gray-600">We'll review your application and get back to you soon.</p>
+        <h4 className="text-2xl font-bold text-green-700 mb-2">Almost done: press Send</h4>
+        <p className="text-gray-600">
+          Your email app should have opened with your application filled in. Press Send there to submit it.
+          If nothing opened, email your application to <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+        <button type="button" onClick={() => setSubmitted(false)} className="mt-4 text-sm underline text-gray-600">
+          Back to the form
+        </button>
       </div>
     )
   }
@@ -195,12 +206,15 @@ function ApplicationForm() {
           className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-upepo-orange focus:outline-none"
         >
           <option value="">Select a program</option>
-          <option value="incubator">Upepo Incubator (6-12 months)</option>
           <option value="accelerator">Upepo Accelerator (3-4 months)</option>
           <option value="microfund">Upepo Micro-fund</option>
           <option value="partnership">Partnership Inquiry</option>
         </select>
       </div>
+
+      <p className="text-sm text-gray-600 -mt-2">
+        Early idea or first prototype? Our incubator is <a className="underline font-semibold" href={`${KIOTA_URL}/apply`}>Upepo Kiota</a>. Apply there instead.
+      </p>
 
       <div>
         <label htmlFor="stage" className="block text-sm font-semibold text-gray-700 mb-2">
@@ -246,9 +260,7 @@ function ApplicationForm() {
         Submit Application <FiArrowRight />
       </button>
 
-      <p className="text-xs text-gray-500 text-center">
-        By submitting, you agree to our terms and privacy policy
-      </p>
+      <DataNotice />
     </form>
   )
 }

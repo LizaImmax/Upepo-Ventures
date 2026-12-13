@@ -41,7 +41,7 @@ export default function WhatWeAre() {
               <FiZap className="text-upepo-purple text-3xl mb-4" />
               <h4 className="text-xl font-bold text-upepo-dark mb-3">Incubate Ideas</h4>
               <p className="text-gray-600">
-                Incubate ideas born inside the Upepo ecosystem, providing structured programs to develop and validate concepts.
+                Ideas born inside the Upepo ecosystem are incubated in Upepo Kiota, then come to Ventures to grow and raise investment.
               </p>
             </div>
 
