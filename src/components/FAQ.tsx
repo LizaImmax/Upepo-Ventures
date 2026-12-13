@@ -80,7 +80,7 @@ export default function FAQ() {
       questions: [
         {
           q: "How can my company partner with Upepo Ventures?",
-          a: "We welcome partnerships with cloud providers, tech companies, accelerators, universities, and organizations. Contact us through our partnership inquiry form or email ventures@upepo.com."
+          a: "We welcome partnerships with cloud providers, tech companies, accelerators, universities, and organizations. Contact us through our partnership inquiry form or email upepoecosystem@gmail.com."
         },
         {
           q: "What are the benefits of partnering?",
