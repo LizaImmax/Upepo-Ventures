@@ -278,7 +278,7 @@ This project is licensed under the MIT License.
 ## 📧 Contact
 
 **Upepo Ventures**
-- Email: ventures@upepo.com
+- Email: upepoecosystem@gmail.com
 - Website: [upepo-ventures.vercel.app](https://upepo-ventures.vercel.app)
 
 ## 💡 The Vision

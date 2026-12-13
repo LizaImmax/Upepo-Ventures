@@ -75,8 +75,8 @@ export default function Footer() {
                   </div>
                   <div>
                     <h4 className="font-semibold mb-1">Email</h4>
-                    <a href="mailto:ventures@upepo.com" className="text-gray-300 hover:text-upepo-orange transition-colors">
-                      ventures@upepo.com
+                    <a href="mailto:upepoecosystem@gmail.com" className="text-gray-300 hover:text-upepo-orange transition-colors">
+                      upepoecosystem@gmail.com
                     </a>
                   </div>
                 </div>
